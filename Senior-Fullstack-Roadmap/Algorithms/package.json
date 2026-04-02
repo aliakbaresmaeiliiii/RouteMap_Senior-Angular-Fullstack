@@ -1,0 +1,16 @@
+{
+  "name": "algorithms-practice-examples",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "description": "Small algorithm practice scripts in TypeScript",
+  "scripts": {
+    "demo": "ts-node algorithm-practice.example.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}
+

@@ -1,0 +1,20 @@
+{
+  "name": "frontend-angular-rxjs-autocomplete-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "description": "Self-contained RxJS autocomplete demo (cancellation + error mapping).",
+  "main": "src/autocomplete-demo.ts",
+  "scripts": {
+    "demo": "ts-node src/autocomplete-demo.ts"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}
+
