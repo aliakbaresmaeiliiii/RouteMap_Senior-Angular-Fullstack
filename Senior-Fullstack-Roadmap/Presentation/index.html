@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Senior Fullstack Roadmap</title>
+
+    <!-- Reveal.js (CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/reveal.js@5/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/reveal.js@5/dist/theme/black.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">RouteMap</div>
+            <div class="brand-title" style="font-size: 2.2em; margin-top: 10px">
+              Senior Fullstack Roadmap
+            </div>
+            <div class="subtitle" style="margin-top: 10px">
+              Frontend (Angular) • Backend (NodeJS) • OOP • Algorithms • DB Queries
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="label">Goal</div>
+                <div class="value">Senior-level clarity</div>
+              </div>
+              <div>
+                <div class="label">Method</div>
+                <div class="value">Build + verify</div>
+              </div>
+            </div>
+
+            <div class="footer">
+              Tip: Use arrow keys to navigate. Click links to open the runnable starters.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title">Roadmap Structure</div>
+            <ul>
+              <li><b>Frontend-Angular</b>: Architecture, Performance, RxJS, Examples</li>
+              <li><b>Backend-NodeJS</b>: Auth, JWT, Sessions, Examples</li>
+              <li><b>DB-Queries</b>: Interview-Advanced SQL patterns + practice</li>
+              <li><b>OOP</b> and <b>Algorithms</b>: small runnable practice scripts</li>
+              <li><b>Resources</b>: high-signal references and standards</li>
+            </ul>
+            <div class="footer">Everything is organized so developers know exactly where to start.</div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">Frontend-Angular</div>
+            <ul>
+              <li><b>Architecture</b>: feature-first structure, routing, DI, state boundaries</li>
+              <li><b>Performance</b>: measure, optimize rendering, use caching carefully</li>
+              <li><b>RxJS</b>: cancellation, errors, operator discipline</li>
+              <li><b>Examples</b>: a runnable RxJS starter demo</li>
+            </ul>
+            <div class="footer">
+              Example link:
+              <a
+                href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/Frontend-Angular/Examples/01-rxjs-autocomplete-demo/README.md"
+                target="_blank"
+                rel="noopener"
+              >01-rxjs-autocomplete-demo</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">Backend-NodeJS</div>
+            <ul>
+              <li><b>Auth</b>: validation, safe errors, rate limiting mindset</li>
+              <li><b>JWT</b>: access/refresh lifecycle, rotation + revocation</li>
+              <li><b>Sessions</b>: secure cookies, session lifecycle planning, CSRF awareness</li>
+              <li><b>Examples</b>: runnable Express JWT refresh rotation demo</li>
+            </ul>
+            <div class="footer">
+              Example link:
+              <a
+                href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/Backend-NodeJS/Examples/01-express-jwt-refresh-demo/README.md"
+                target="_blank"
+                rel="noopener"
+              >01-express-jwt-refresh-demo</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title">JWT Example (What to Practice)</div>
+            <ul>
+              <li>Signup/Login with hashed passwords</li>
+              <li>Access token middleware using <code>Authorization: Bearer ...</code></li>
+              <li>Refresh token rotation (re-use detection)</li>
+              <li>Logout invalidation</li>
+            </ul>
+            <div class="footer">
+              You can extend it with DB-backed storage and real tests.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">DB-Queries · Interview-Advanced</div>
+            <ul>
+              <li>Window functions (top-N, running totals)</li>
+              <li>Anti-joins via <code>NOT EXISTS</code></li>
+              <li>Gaps & islands</li>
+              <li>Recursive CTEs (hierarchies)</li>
+              <li>Interval overlap logic</li>
+            </ul>
+            <div class="footer">
+              Starter links:
+              <a
+                href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/DB-Queries/Interview-Advanced/README.md"
+                target="_blank"
+                rel="noopener"
+              >Interview-Advanced README</a
+              >
+              •
+              <a
+                href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/DB-Queries/Interview-Advanced/examples/advanced-queries-postgres.sql"
+                target="_blank"
+                rel="noopener"
+              >advanced-queries-postgres.sql</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title">OOP + Algorithms (Runnable Practice)</div>
+            <div style="display: grid; gap: 12px; margin-top: 14px">
+              <div class="kpi">
+                <div>
+                  <div class="label">OOP starter</div>
+                  <div class="value">
+                    <a
+                      href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/OOP/oop-patterns.example.ts"
+                      target="_blank"
+                      rel="noopener"
+                      >oop-patterns.example.ts</a
+                    >
+                  </div>
+                </div>
+                <div>
+                  <div class="label">Algorithms starter</div>
+                  <div class="value">
+                    <a
+                      href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/Algorithms/algorithm-practice.example.ts"
+                      target="_blank"
+                      rel="noopener"
+                      >algorithm-practice.example.ts</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="footer">Copy/paste and refactor to fit your own mental models.</div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">Suggested Learning Workflow</div>
+            <ol>
+              <li>Read the track README (architecture/performance/RxJS, etc.)</li>
+              <li>Open the starter code in <b>Examples</b></li>
+              <li>Change one dimension at a time (e.g., cancellation + error mapping)</li>
+              <li>Verify with tests or measurable improvement</li>
+              <li>Write notes back into the example README using the template</li>
+            </ol>
+            <div class="footer">The roadmap is designed so improvements stay incremental.</div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title">Contribution</div>
+            <ul>
+              <li>Update track READMEs with best practices</li>
+              <li>Add runnable examples or improvements to existing ones</li>
+              <li>Keep content high-signal and well-structured</li>
+            </ul>
+            <div class="footer">
+              Contribution guide:
+              <a
+                href="https://github.com/aliakbaresmaeiliiii/RouteMap_Senior-Angular-Fullstack/blob/main/Senior-Fullstack-Roadmap/CONTRIBUTING.md"
+                target="_blank"
+                rel="noopener"
+              >CONTRIBUTING.md</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="slide-card">
+            <div class="brand-title brand-gradient">Deploy</div>
+            <div class="subtitle">Publish this slideshow using Firebase Hosting.</div>
+            <ul>
+              <li>From repo root: `firebase init hosting`</li>
+              <li>Set public dir to: <code>Senior-Fullstack-Roadmap/Presentation</code></li>
+              <li>Deploy: `firebase deploy --only hosting`</li>
+            </ul>
+            <div class="footer">
+              After deploy, Firebase will show a shareable URL.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/reveal.js@5/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        transition: "slide",
+        plugins: [],
+      });
+    </script>
+  </body>
+</html>
+

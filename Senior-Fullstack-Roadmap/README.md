@@ -10,4 +10,6 @@ This repository contains a structured learning roadmap for becoming a senior ful
 - `Algorithms/` — core algorithm practice
 - `DB-Queries/` — advanced SQL for interview-grade correctness + performance
 - `Resources/` — curated references, books, and links
+- `Presentation/` — Firebase-hosted slideshow with clickable links (static Reveal.js)
+- `Presentation-Angular/` — modern Angular presentation app (same roadmap story, component-based UI)
 

@@ -1,0 +1,93 @@
+:root {
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.10);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.70);
+  --brand: #7c3aed; /* violet */
+  --brand2: #22c55e; /* green */
+  --brand3: #38bdf8; /* sky */
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+.slide-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.brand-title {
+  color: white;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.brand-gradient {
+  background: linear-gradient(90deg, var(--brand) 0%, var(--brand3) 50%, var(--brand2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+.kpi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.kpi > div {
+  background: var(--panel-strong);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.kpi .label {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.kpi .value {
+  font-weight: 800;
+  font-size: 1.2em;
+  margin-top: 4px;
+}
+
+/* Link styling (nice and readable over dark backgrounds) */
+a {
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Small footer inside slides */
+.footer {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.75em;
+  margin-top: 18px;
+}
+
+/* Better list spacing */
+ul {
+  margin-top: 14px;
+}
+
+li {
+  margin: 8px 0;
+}
+

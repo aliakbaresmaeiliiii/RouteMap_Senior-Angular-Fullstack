@@ -1,0 +1,59 @@
+/* Global presentation theme (shared with static Firebase deck colors). */
+:root {
+  color-scheme: dark;
+  --rm-bg: #0b1220;
+  --rm-text: rgba(255, 255, 255, 0.92);
+  --rm-muted: rgba(255, 255, 255, 0.7);
+  --rm-brand: #7c3aed;
+  --rm-brand2: #22c55e;
+  --rm-brand3: #38bdf8;
+  --rm-link: #a5b4fc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Plus Jakarta Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  background: radial-gradient(1200px 800px at 20% 0%, #121a33 0%, var(--rm-bg) 55%)
+    fixed;
+  color: var(--rm-text);
+}
+
+a {
+  color: var(--rm-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.brand-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--rm-brand) 0%,
+    var(--rm-brand3) 50%,
+    var(--rm-brand2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

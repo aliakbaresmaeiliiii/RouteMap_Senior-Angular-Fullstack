@@ -1,0 +1,178 @@
+<div class="shell">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">RM</span>
+      <div class="brand-copy">
+        <div class="brand-name">RouteMap</div>
+        <div class="brand-sub">Senior fullstack roadmap</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="progress" aria-hidden="true">
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="progressPct()"></div>
+        </div>
+        <div class="progress-label">{{ slideLabel() }}</div>
+      </div>
+
+      <div class="nav-cluster" role="group" aria-label="Slide navigation">
+        <button type="button" class="btn" (click)="goPrev()" [disabled]="index() === 0">
+          Prev
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="goNext()"
+          [disabled]="index() === slides.length - 1"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    @if (current(); as slide) {
+      @switch (slide.kind) {
+        @case ('hero') {
+          <article class="slide-card slide-card--hero" [attr.data-slide-id]="slide.id">
+            <div class="hero-kicker brand-gradient">{{ slide.brand }}</div>
+            <h1 class="hero-title">{{ slide.title }}</h1>
+            <p class="hero-tagline">{{ slide.tagline }}</p>
+
+            <div class="kpi-grid" role="list">
+              @for (k of slide.kpis; track k.label) {
+                <div class="kpi" role="listitem">
+                  <div class="kpi-label">{{ k.label }}</div>
+                  <div class="kpi-value">{{ k.value }}</div>
+                </div>
+              }
+            </div>
+
+            <p class="slide-footer">{{ slide.footer }}</p>
+          </article>
+        }
+
+        @case ('bullet') {
+          <article class="slide-card" [attr.data-slide-id]="slide.id">
+            <h2 class="slide-title" [class.brand-gradient]="slide.titleGradient">
+              {{ slide.title }}
+            </h2>
+            <ul class="bullet-list">
+              @for (item of slide.items; track $index) {
+                <li>
+                  @if (item.lead) {
+                    <strong class="lead">{{ item.lead }}</strong>
+                  }
+                  <span>{{ item.text }}</span>
+                  @if (item.code) {
+                    <code>{{ item.code }}</code>
+                  }
+                </li>
+              }
+            </ul>
+
+            @if (slide.footer || slide.footerLinks?.length) {
+              <div class="slide-footer-row">
+                @if (slide.footer) {
+                  <span>{{ slide.footer }}</span>
+                }
+                @if (slide.footerLinks && slide.footerLinks.length > 0) {
+                  <span class="footer-links">
+                    @for (link of slide.footerLinks; track link.href) {
+                      <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{
+                        link.label
+                      }}</a>
+                      @if (!$last) {
+                        <span class="dot-sep" aria-hidden="true">·</span>
+                      }
+                    }
+                  </span>
+                }
+              </div>
+            }
+          </article>
+        }
+
+        @case ('ordered') {
+          <article class="slide-card" [attr.data-slide-id]="slide.id">
+            <h2 class="slide-title" [class.brand-gradient]="slide.titleGradient">
+              {{ slide.title }}
+            </h2>
+            <ol class="ordered-list">
+              @for (line of slide.items; track $index) {
+                <li>{{ line }}</li>
+              }
+            </ol>
+            @if (slide.footer) {
+              <p class="slide-footer">{{ slide.footer }}</p>
+            }
+          </article>
+        }
+
+        @case ('kpi-links') {
+          <article class="slide-card" [attr.data-slide-id]="slide.id">
+            <h2 class="slide-title" [class.brand-gradient]="slide.titleGradient">
+              {{ slide.title }}
+            </h2>
+            <div class="kpi-grid kpi-grid--links" role="list">
+              @for (k of slide.kpis; track k.label) {
+                <div class="kpi" role="listitem">
+                  <div class="kpi-label">{{ k.label }}</div>
+                  <div class="kpi-value">
+                    <a [href]="k.href" target="_blank" rel="noopener noreferrer">{{
+                      k.linkText
+                    }}</a>
+                  </div>
+                </div>
+              }
+            </div>
+            @if (slide.footer) {
+              <p class="slide-footer">{{ slide.footer }}</p>
+            }
+          </article>
+        }
+
+        @case ('deploy') {
+          <article class="slide-card" [attr.data-slide-id]="slide.id">
+            <h2 class="slide-title" [class.brand-gradient]="slide.titleGradient">
+              {{ slide.title }}
+            </h2>
+            <p class="hero-tagline deploy-sub">{{ slide.subtitle }}</p>
+            <ul class="deploy-list">
+              @for (step of slide.steps; track $index) {
+                <li>
+                  <span class="deploy-text">{{ step.text }}</span>
+                  @if (step.code) {
+                    <code class="deploy-code">{{ step.code }}</code>
+                  }
+                </li>
+              }
+            </ul>
+            @if (slide.footer) {
+              <p class="slide-footer">{{ slide.footer }}</p>
+            }
+          </article>
+        }
+      }
+    }
+  </main>
+
+  <nav class="dots" aria-label="Slides">
+    @for (s of slides; track s.id) {
+      <button
+        type="button"
+        class="dot"
+        [class.active]="$index === index()"
+        (click)="goTo($index)"
+        [attr.aria-label]="'Go to slide ' + ($index + 1) + ': ' + s.id"
+        [attr.aria-current]="$index === index() ? 'true' : null"
+      ></button>
+    }
+  </nav>
+</div>
